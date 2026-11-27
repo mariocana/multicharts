@@ -161,8 +161,8 @@ si vuole ([prezzi](https://algovps.com/pricing)). Alternativa: QuantVPS Lite+ a 
 
 | data | cosa |
 |---|---|
-| **27/11** | Black Friday: decisione sulla licenza MultiCharts |
-| **29/11** | **fine del mese gratuito**. Se scade a eval aperta, **l'automazione si ferma** |
+| **27/11** | **Decisa: lifetime Standard a $999** (Black Friday, listino $1.499). Il mensile costa $99 e l'annuale $79 al mese ($948 l'anno): la lifetime si ripaga in circa 10 mesi, e serve anche per il live con capitale proprio. Advanced ($1.299) non serve: tre grafici separati, niente Portfolio Trader. Market data e AI Assistant spenti |
+| **29/11** | **fine del mese gratuito**: la lifetime va attivata sul VPS entro questa data. Se scade a eval aperta, **l'automazione si ferma** |
 | **fine della run DPB** | si valutano i risultati e si imposta la nuova squadra: DPB 1 + Gold 1 + Overnight Bias 1 micro (sezione 11). Gold non prima del 16/11 |
 | **21–22/11** | rollover dell'oro: grafico GCZ6 → GCG7 **e** mapping → GCG7 → MGCG7 |
 | **~11/12** | rollover: grafico NQZ6 → NQH7 **e** mapping → NQH7 → MNQH7 |

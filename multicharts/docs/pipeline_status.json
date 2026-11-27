@@ -13,7 +13,7 @@
      "**Ogni sera, la prima settimana: ogni trade reale contro il backtest dello stesso giorno** (stessi ingressi, orari, uscite). Se divergono ci si ferma. Vale da Stage 9.",
      "Configurazione: segnale `Drift_LIVE` (= `DriftPullback_v21.txt`, `BaseCts 2`), grafico **NQZ6 Rithmic**, mapping **NQZ6 → MNQZ6**, auto trading **AA**, stop **emulati** (Emulate locally, dal 28/10), limit Native. Il P&L del grafico e' 10 volte quello del conto.",
      "**Non toccare DriftPullback.** Un filtro o una variante adesso sarebbe una v2, validabile solo sul live.",
-     "**Date**: 27/11 decisione licenza (Black Friday), **29/11 fine mese gratuito — se scade a eval aperta l'automazione si ferma**, ~11/12 rollover: grafico NQH7 **e** mapping NQH7 → MNQH7."
+     "**Date**: 27/11 decisa la lifetime Standard a $999 (Black Friday), **29/11 fine mese gratuito — se scade a eval aperta l'automazione si ferma**, ~11/12 rollover: grafico NQH7 **e** mapping NQH7 → MNQH7."
     ]
    },
    {
