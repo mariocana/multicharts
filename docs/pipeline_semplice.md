@@ -120,7 +120,7 @@ altre cose:
 
 **Scritta prima di girare qualsiasi candidata.** Nasce da una domanda di Mario: *«una strategia
 non ha bisogno di un edge forte per funzionare in un contesto prop» (Live 002, 51:07), quindi
-stiamo uccidendo strategie che in prop servirebbero?* Risposta misurata (`book_DPB_VB.md`):
+stiamo uccidendo strategie che in prop servirebbero?* Risposta misurata (book DPB + VaultBreak, 29/10/2026, `book_sim.py` su LucidFlex 50k OOS: DPB sola 42,2% iid e 59,1% contiguo, con 1 micro di VB 40,8% e 53,5%):
 in parte sì. Edge zero passa il ~24% su Lucid, DPB il 42%: un edge debole vale. Ma una
 strategia a edge zero **abbassa** il pass rate del book (VaultBreak: −1,2 pp iid, −5,6 pp
 contiguo). Quindi non si tolgono le morti: si cambia la domanda della fase 3 per chi ha un

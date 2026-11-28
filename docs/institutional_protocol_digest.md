@@ -4,7 +4,7 @@ Sintesi di tutto il materiale in `mc/education/protocollo/`: 10 lezioni + 3 extr
 (19 video trascritti in `mc/education/protocollo/transcripts/`), PDF, template di codice,
 glossario, Strategy of the Month e Strategy Feedbacks.
 Serve come riferimento per la migrazione su MultiCharts e per il protocollo di test
-(`mc/docs/protocollo_test_mc.md`).
+(oggi `pipeline_prop.md`).
 
 ---
 
@@ -239,7 +239,7 @@ tutti i blocchi di codice, e i limiti onesti dell'implementazione. Cose riusabil
    (in MC `Upticks/Downticks` sono nativi; su MT5 non lo erano).
 2. Il processo Fase 2 diventa: backtest 1 contratto NQ → MC reshuffle (built‑in) →
    split IS/OOS una volta → Colab bootstrap (EV, CI, percentili DD) → WFO dove ha senso
-   → prop simulator → size. Vedi `protocollo_test_mc.md`.
+   → prop simulator → size. Vedi `pipeline_prop.md`.
 3. Il basket obiettivo per la prop: ORB e VaultBreak (trend NQ) + Gold Asian (altro
    asset) + un lato short reale (NQ First5 o DriftPullback). Stato aggiornato in
    `pipeline_prop.md` / `pipeline_status.json`, non qui.
