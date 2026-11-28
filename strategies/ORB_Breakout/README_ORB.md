@@ -36,7 +36,7 @@ Se qualcosa non torna, manda uno screenshot del chart + la lista trade.
 ## 4. Poi (quando la meccanica è giusta)
 - Storico lungo: i dati free bastano per la meccanica, non per la statistica. Per i
   5 anni servono TradeStation (deposito $500 → dati gratis 6 mesi) o IQFeed.
-- Con lo storico: protocollo `mc/docs/protocollo_test_mc.md` passi 2→6.
+- Con lo storico: protocollo `docs/pipeline_prop.md`.
   Numeri di riferimento del corso (NQ 5m, 2021‑26, 1 contratto, costi on):
   avg trade **$183**, WR **58%**, PF **1.28**, max DD **$25.9k**, ~160 trade/anno.
 - Esperimenti nell'ordine: `AllowShort true` (atteso: aggiunge poco), `UseDeltaFilter
