@@ -41,4 +41,4 @@ if [ "$OPEN" = 1 ]; then
     done ) &
 fi
 echo "· http://127.0.0.1:$PORT  (Ctrl+C per fermare)"
-cd "$ROOT/datalake" && exec poetry run python ../fe/server.py "$PORT"
+cd "$ROOT/../datalake" && exec poetry run python ../multicharts/fe/server.py "$PORT"

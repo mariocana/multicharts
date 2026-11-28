@@ -33,7 +33,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Resp
 from fastapi.staticfiles import StaticFiles
 
 FE = Path(__file__).resolve().parent
-LAB = FE.parent
+LAB = FE.parent.parent   # trading-lab: research-engine e datalake stanno accanto a multicharts
 WEB_DIST = FE / "web" / "dist"
 REGISTRY = LAB / "research-engine" / "registro" / "trials.jsonl"
 STAGING = LAB / "research-engine" / "idee"
