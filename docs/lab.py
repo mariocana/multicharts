@@ -43,7 +43,7 @@ Uso:
     python3 docs/lab.py verbale strategies/X/SPEC.md oos --esito invalido --nota "commissione a zero"
     python3 docs/lab.py replica strategies/X/SPEC.md oos strategies/X/reports/X_OOS.xlsx   # MC replica il motore
 
-Report del motore Python (python3 -m backtest_engine.esegui ...): stessa forma di quelli di MC, si giudicano
+Report del motore Python (python3 backtest-engine/esegui.py ...): stessa forma di quelli di MC, si giudicano
 uguali; la riga Fonte di Settings finisce nel verdetto. Il suffisso _motore e' un rerun per il k.
 Dopo un verdetto sul motore, il report di MultiCharts e' una replica (lab.py replica), non un nuovo
 sguardo: stessa soglia della calibrazione, 90% dei trade e net entro il 10%.
@@ -53,8 +53,8 @@ Solo libreria standard.
 import argparse, contextlib, datetime as dt, io, json, math, os, re, subprocess, sys
 
 DOCS = os.path.dirname(os.path.abspath(__file__))
-REPO = os.path.dirname(DOCS)                     # trading-lab
-ROOT = os.path.join(REPO, "multicharts")         # base dei percorsi salvati (strategies/...) in status e verdetti
+ROOT = os.path.dirname(DOCS)                     # multicharts: base dei percorsi salvati (strategies/...)
+MOTORE = os.path.join(os.path.dirname(ROOT), "backtest-engine")
 STATUS = os.path.join(DOCS, 'pipeline_status.json')
 REGISTRO = os.path.join(DOCS, 'pipeline_semplice.md')
 sys.path.insert(0, DOCS)
@@ -369,7 +369,7 @@ def data_report(report):
 
 
 def fonte_report(report):
-    """'motore' se il report l'ha scritto backtest_engine/ (riga Fonte di Settings), altrimenti 'MultiCharts'."""
+    """'motore' se il report l'ha scritto backtest-engine/ (riga Fonte di Settings), altrimenti 'MultiCharts'."""
     import check_report as cr, zipfile
     try:
         z = zipfile.ZipFile(report)
@@ -555,7 +555,7 @@ def cmd_giudica(a):
     # 5. lo script della fase
     fonte = fonte_report(report)
     if fonte == 'motore':
-        avvisi.append('report del motore Python (backtest_engine/): il report definitivo e\' la replica in MultiCharts, '
+        avvisi.append('report del motore Python (backtest-engine/): il report definitivo e\' la replica in MultiCharts, '
                       'con lab.py replica dopo il verdetto')
     dati = {'fase': fase, 'spec': rel(spec), 'spec_commit': sha[:10], 'report': rel(report),
             'via': info['via'], 'fonte': fonte, 'avvisi': avvisi}
@@ -726,7 +726,7 @@ def cmd_verbale(a):
     print('verbale: %s (%s)' % (rel(path), esito))
 
 
-SOGLIA_REPLICA_TRADE, SOGLIA_REPLICA_NET = 0.90, 0.10      # come la calibrazione di backtest_engine/
+SOGLIA_REPLICA_TRADE, SOGLIA_REPLICA_NET = 0.90, 0.10      # come la calibrazione di backtest-engine/
 
 
 def cmd_replica(a):
@@ -739,8 +739,8 @@ def cmd_replica(a):
         fail('il verdetto %s di %s non viene dal motore: non c\'e\' niente da replicare' % (fase, rel(spec)))
     if fonte_report(a.report) != 'MultiCharts':
         fail('%s e\' un report del motore: la replica va fatta in MultiCharts' % rel(a.report))
-    sys.path.insert(0, REPO)
-    from backtest_engine import mc_report
+    sys.path.insert(0, MOTORE)
+    import mc_report
     py = mc_report.trade(os.path.join(ROOT, v['report']))
     mc = mc_report.trade(a.report)
     if not mc:

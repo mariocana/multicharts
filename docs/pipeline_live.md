@@ -134,7 +134,7 @@ Non sono criteri di una strategia: valgono per il conto. Dall'[audit del 12/11](
 | Soglia t in-sample | 2,5 | 3 |
 | Inizio della riserva | 01/07/2026 | 01/01/2027: più pulita, ma si aspetta |
 | Forward minimo | 30 trade e 3 mesi | 50 trade |
-| Strumenti | gli stessi di `backtest_engine/` | aprire a barre giornaliere e ad altri mercati |
+| Strumenti | gli stessi di `backtest-engine/` | aprire a barre giornaliere e ad altri mercati |
 
 ## Cosa non c'è ancora
 

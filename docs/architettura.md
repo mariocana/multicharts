@@ -58,8 +58,8 @@ corso (`protocollo/`, `education/`) e i vecchi progetti Python.
 
 1. **Due skill.** `/ricerca` porta un'idea fino al dossier; `/lab` la porta dalla SPEC al
    verdetto. Agenti e skill stanno in `.claude/` alla radice.
-2. **`/lab` si lancia dalla radice**: `python3 docs/lab.py ...` e
-   `python3 -m backtest_engine...`. I percorsi dentro `pipeline_status.json`
+2. **`/lab` si lancia dalla radice di trading-lab**: `python3 multicharts/docs/lab.py ...` e
+   `python3 backtest-engine/<script>.py ...`. I percorsi dentro `pipeline_status.json`
    restano relativi a `multicharts/`.
 3. **Gli sha sono cambiati.** L'import ha riscritto la storia: `docs/commit_map_unione.tsv`
    tiene la corrispondenza vecchio → nuovo, e `lab.py` la usa per le righe `registrata: <sha>`
