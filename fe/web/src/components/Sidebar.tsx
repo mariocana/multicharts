@@ -51,7 +51,7 @@ export function Sidebar({ selection, onSelect, collapsed, onToggleCollapsed }: P
     <aside className="flex w-72 flex-col border-r border-border bg-bg-panel">
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <Database className="h-4 w-4 text-accent" />
-        <span className="font-mono text-sm font-semibold tracking-wide">QUANTLAKE</span>
+        <span className="font-mono text-sm font-semibold tracking-wide">DATALAKE</span>
         <button
           onClick={onToggleCollapsed}
           className="ml-auto rounded p-1 text-fg-muted transition-colors hover:bg-bg-elevated hover:text-fg"

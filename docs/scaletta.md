@@ -15,16 +15,16 @@ cancello che sa dire "non funziona" produce falsi positivi più in fretta.
 ## Adesso
 
 - [x] **1. Test sui confini di import.** `trading-desk/` non importa da `alphaquant`,
-      `quantlake`, `factory` né da SDK LLM. Fatto (`f66fdc8`).
+      `datalake`, `factory` né da SDK LLM. Fatto (`f66fdc8`).
 - [x] **2. Alert Telegram.** Bot da @BotFather, `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`
       su Railway. Fatto il 09/11.
-- [ ] **3. Backup della lake.** `quantlake/data/` (2,6 GB) esiste in una copia sola. ~30 min.
+- [ ] **3. Backup della lake.** `datalake/data/` (2,6 GB) esiste in una copia sola. ~30 min.
       Rimandato il 09/11: serve un disco esterno, e il Mac ha 12 GB liberi (98% pieno).
 - [x] **4. Registro del mercato nel desk.** Ogni ora `metaAndAssetCtxs` grezzo del dex
       principale e di tutti i dex HIP-3, in `var/market/AAAA-MM-GG.jsonl.gz` (~32 KB a
       campione, ~280 MB l'anno). Endpoint `/api/market` e `/api/market/{giorno}`. Fatto il
       09/11; parte al primo deploy.
-- [x] **5. Ingest in `quantlake/bronze`.** `applications/historical/hyperliquid_market.py`
+- [x] **5. Ingest in `datalake/bronze`.** `applications/historical/hyperliquid_market.py`
       copia i file giornalieri del desk in `bronze/_raw/hyperliquid_market/` (archivio
       byte per byte) e li fonde in `bronze/hyperliquid_market`, una riga per
       (campione, dex, asset), partizionata per dex. Fatto il 09/11. Si lancia a mano:
@@ -33,7 +33,7 @@ cancello che sa dire "non funziona" produce falsi positivi più in fretta.
 
 ## Dopo (4-8 settimane)
 
-- [x] **6. Connettore Hyperliquid in quantlake.**
+- [x] **6. Connettore Hyperliquid in datalake.**
       - [x] barre 1d (tutta la storia) e 1h (solo le ultime ~5000 per perp: aggiornare
             almeno ogni qualche mese), funding orario dal 12/05/2023. Fatto il 09/11.
       - [x] `reference/hyperliquid_listings` e `universe_on(giorno)`: l'universo
@@ -58,7 +58,7 @@ cancello che sa dire "non funziona" produce falsi positivi più in fretta.
             completi (31/10-08/11) **9 su 9 identiche**, stessi asset, stessi lati, stessa
             size al centesimo. Le differenze hanno due cause verificate: i cicli di ottobre
             erano su testnet, dove il desk tiene solo i perp quotati lì (21 in meno); il
-            09-10/11 la barra del giorno prima non era ancora in quantlake (backfill partito
+            09-10/11 la barra del giorno prima non era ancora in datalake (backfill partito
             il 09 sera). Il P&L non si confronta: il testnet riempiva a prezzi fino al 2,6%
             lontani da mainnet.
       - [x] 7.5 `engine/desk_trades.to_simresult`: i fill diventano trade da piatto a

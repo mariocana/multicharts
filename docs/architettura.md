@@ -8,8 +8,8 @@ Lo schema completo, con le tre vie di esecuzione, è in [desk_ricerca.md](desk_r
 
 | cartella | cosa fa | chi la usa |
 |---|---|---|
-| `quantlake/` | i dati: connettori, bronze → silver → gold, lo storico a 1 minuto di MultiCharts | la misura, `motore`, le dashboard |
-| `ricerca/` | il desk di ricerca: perimetro, registro delle idee, comandi | la skill `/ricerca` |
+| `datalake/` | i dati: connettori, bronze → silver → gold, lo storico a 1 minuto di MultiCharts | la misura, `motore`, le dashboard |
+| `research-engine/` | il desk di ricerca: perimetro, registro delle idee, comandi | la skill `/ricerca` |
 | `multicharts/` | strategie, SPEC, `motore`, `lab.py`, pipeline prop e live, bridge MT5 | la skill `/lab` |
 | `hyperliquid-bridge/` | il connettore verso Hyperliquid: esecuzione, rischio, journal. Nessuna strategia. Fermo finché il bridge da MultiCharts non c'è | Railway |
 | `fe/` | una pagina sola: dati, trading desk, COT, Equity, laboratorio | il browser |
@@ -19,7 +19,7 @@ Lo schema completo, con le tre vie di esecuzione, è in [desk_ricerca.md](desk_r
 1. **Ricerca** (`/ricerca`, agenti `ricerca-*`): ipotesi con fonti e pagina, critica prima del
    codice, regola scritta nel motore, misura sull'in-sample. Esce un dossier.
 2. **Validazione** (`/lab`, agenti `lab-coder` e `lab-judge`): SPEC pre-registrata, codice
-   EasyLanguage, fasi della pipeline giudicate da `multicharts/docs/lab.py`.
+   EasyLanguage, fasi della pipeline giudicate da `docs/lab.py`.
 3. **Esecuzione**: MultiCharts sul VPS, verso il broker futures, il bridge MT5 e, più avanti,
    il bridge verso `hyperliquid-bridge/`.
 
@@ -29,11 +29,11 @@ Lo schema completo, con le tre vie di esecuzione, è in [desk_ricerca.md](desk_r
 tetto mensile e i gate della pipeline sono numeri confrontati con soglie. Il critico scrive
 perché a un'idea non si dovrebbe credere, e non promuove niente.
 
-**Ogni idea si conta.** Il registro (`ricerca/registro/trials.jsonl`) è append-only, con una
+**Ogni idea si conta.** Il registro (`research-engine/registro/trials.jsonl`) è append-only, con una
 catena di hash, e tiene ogni idea dalla nascita. Senza quel conto non c'è correzione per test
 multiplo: niente impedirebbe di riproporre fra due settimane un'idea già morta con altre parole.
 
-**Il perimetro si chiude col codice, non col prompt.** `ricerca/perimetro.yaml` dice quali
+**Il perimetro si chiude col codice, non col prompt.** `research-engine/perimetro.yaml` dice quali
 orizzonti e mercati sono aperti; `ricerca idea` rifiuta il resto. Un divieto in un prompt è
 una richiesta cortese, un rifiuto in un comando è un muro.
 
@@ -58,15 +58,15 @@ corso (`protocollo/`, `education/`) e i vecchi progetti Python.
 
 1. **Due skill.** `/ricerca` porta un'idea fino al dossier; `/lab` la porta dalla SPEC al
    verdetto. Agenti e skill stanno in `.claude/` alla radice.
-2. **`/lab` si lancia dalla radice**: `python3 multicharts/docs/lab.py ...` e
-   `PYTHONPATH=multicharts python3 -m motore...`. I percorsi dentro `pipeline_status.json`
+2. **`/lab` si lancia dalla radice**: `python3 docs/lab.py ...` e
+   `python3 -m backtest_engine...`. I percorsi dentro `pipeline_status.json`
    restano relativi a `multicharts/`.
-3. **Gli sha sono cambiati.** L'import ha riscritto la storia: `multicharts/docs/commit_map_unione.tsv`
+3. **Gli sha sono cambiati.** L'import ha riscritto la storia: `docs/commit_map_unione.tsv`
    tiene la corrispondenza vecchio → nuovo, e `lab.py` la usa per le righe `registrata: <sha>`
    delle SPEC, che non sono state toccate.
 4. **Due stati separati.** `pipeline_status.json` e i verdetti sono di `/lab`; il registro delle
    idee è di `/ricerca`. Passa un file solo: il dossier.
-5. **Le tabelle ES/NQ di quantlake restano intatte**: `motore` le legge da `quantlake/data`.
+5. **Le tabelle ES/NQ di datalake restano intatte**: `motore` le legge da `datalake/data`.
 
 ## Cosa è stato chiuso
 

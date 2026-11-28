@@ -17,7 +17,7 @@ Da fare nell'ordine, appena i fondi sono accreditati sul conto **Futures**.
 ## 2. MultiCharts
 - [ ] Attiva il piano **Standard**. Crossgrade ottenuto dal supporto (29/09/2026): **primo
       mese gratis + secondo a $90** → copertura fino al **29/11**, con il Black Friday
-      (27/11) dentro la finestra. Decisa il 27/11: **lifetime Standard a $999**, da comprare e attivare entro il **29/11**: dopo si resta
+      (27/11) dentro la finestra. Decisa il 27/11, **comprata il 28/11: lifetime Standard a $999**, da attivare sul VPS entro il **29/11**: dopo si resta
       senza piattaforma.
 - [ ] Wizard: ☰ → Help → Run Wizard → "ho già data source, login e password" →
       **TradeStation** → account **live** → Test → login → Next. Broker: per ora paper.

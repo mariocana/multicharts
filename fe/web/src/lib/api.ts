@@ -1,4 +1,4 @@
-// Client for the FastAPI dashboard server (src/quantlake/dashboard/server.py).
+// Client for the FastAPI dashboard server (src/datalake/dashboard/server.py).
 // Rebuilt: the original src/lib/ was dropped by the project's `lib/` gitignore rule.
 
 export type Layer = "bronze" | "silver" | "gold";

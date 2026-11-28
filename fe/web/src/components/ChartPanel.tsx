@@ -333,7 +333,7 @@ function ChartCard({
             <LineChart
               data={displayData}
               margin={{ top: 8, right: 20, left: 8, bottom: 8 }}
-              syncId="quantlake-charts"
+              syncId="datalake-charts"
             >
               <CartesianGrid stroke="#1f1f23" strokeDasharray="2 4" />
               <XAxis

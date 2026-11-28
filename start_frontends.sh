@@ -1,8 +1,8 @@
 #!/bin/bash
 # Avvia la pagina unica del laboratorio e la apre nel browser: http://127.0.0.1:8000
 #
-#   Dati, COT, Equity   quantlake (le sue tabelle e i suoi desk)
-#   Hyperliquid bridge  il connettore su Railway, attraverso il server (password presa da quantlake/.env)
+#   Dati, COT, Equity   datalake (le sue tabelle e i suoi desk)
+#   Hyperliquid bridge  il connettore su Railway, attraverso il server (password presa da datalake/.env)
 #   Laboratorio         registro delle prove e idee in fabbrica
 #
 # Uso:
@@ -41,4 +41,4 @@ if [ "$OPEN" = 1 ]; then
     done ) &
 fi
 echo "· http://127.0.0.1:$PORT  (Ctrl+C per fermare)"
-cd "$ROOT/quantlake" && exec poetry run python ../fe/server.py "$PORT"
+cd "$ROOT/datalake" && exec poetry run python ../fe/server.py "$PORT"

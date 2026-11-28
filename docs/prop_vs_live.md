@@ -140,3 +140,24 @@ Quindi l'OOS ha falsificato la config base. **`MaxTrades1` non ha mai visto un O
 tenere presente: non e una resurrezione automatica — i suoi trade sono un sottoinsieme
 selezionato *in sample* di quelli della base, e la base OOS ha edge zero. Ma e un run da
 dieci minuti, e va fatto **dopo** DriftPullback, una alla volta.
+
+## 28/11/2026: nel filone prop non c'è più un minimo di dollari al giorno
+
+**Decisione di Mario:** *nel filone prop non si cerca l'edge, si cerca il pass rate alto.*
+
+Il minimo di **$10 al giorno per micro** (`cosa_uccide_le_strategie.md`, 17/10) era nato quando
+cercavamo una strategia che passasse l'eval **da sola**. Dal 29/10 la domanda è un'altra (via B
+di `pipeline_semplice.md`): *la candidata alza il pass rate del book?* E la risponde il gate
+marginale di /lab (Δ pass rate iid ≥ +2 pp, contiguo ≥ 0, giornata peggiore entro il DLL, avg OOS > 0).
+Un minimo standalone in /ricerca uccideva idee che quel gate non aveva mai visto.
+
+| | prima | dal 28/11/2026 |
+|---|---|---|
+| `prop`: errori standard | ≥ 2,229 (dal 18/11, prima 3,0) | ≥ 2,229 |
+| `prop`: $ al giorno per micro | ≥ 10, uccide | **stampato, non uccide** |
+| `live` | ≥ 3,0, nessun minimo in $ | invariato |
+
+**Effetto sulle misure già fatte:** cambia solo **Monday Long** (2,75 errori standard, $4,98 al
+giorno), che sarebbe sopra soglia. Verbale in `research-engine/idee/monday_long/dossier.md`: la regola è
+cambiata dopo aver visto il numero. ORB (1,45), NQ First5 (1,30), Last Half-Hour (0,87) e VWAP Fade
+(−5,10) restano sotto per il t; DriftPullback (3,18) e Overnight Bias (5,62) passavano già.
