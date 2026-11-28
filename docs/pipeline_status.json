@@ -22,7 +22,7 @@
     "items": [
      "**Nuova eval LucidFlex con il book intero, AA dal 16/11: DPB 1 + Gold pct1 1 + Overnight Bias ORB 1 micro.** Configurazione in `go_live.md` sezione 12. Fino ad allora i tre grafici con l'automazione spenta, confronto ogni sera. VaultBreak v8 fuori, automazione spenta, come forward.",
      "**Prompt del ricercatore rivisto il 26/10** (`mc/docs/prompt_ricerca_strategie.md`): obiettivo la seconda gamba (t >= 3 sull'IS, correlazione sul P&L giornaliero, >= 0,4 trade al giorno), metro l'eccesso sul caso, praticanti alla pari dei paper con filtro P1-P6, vincitori di gara con t >= 3 e OOS = forward dalla data del PDF. `gate0.py` allineato. Triage fatto: 105 fonti ignorate per dominio, 122 giudicate nella v10, **nessuna candidata**; 5 aperte, fra cui un articolo 2026 sul ritiro di liquidita' prima dei dati macro delle 08:30 CT (403, da aprire con altro accesso). **Prossimo: una ricerca vera col prompt nuovo, un solo focus per run.**",
-     "**Storico @ES / @NQ di quantlake da riesportare con il template 17:00–16:00**: il controllo di `Mario_PtnBaseSA` ha trovato 27 sessioni su 93 diverse dal chart, tutte per dati mancanti nell'export (chiusure del venerdì alle 15:15, estremi fra 15:15 e 16:00)."
+     "**Storico @ES / @NQ di datalake da riesportare con il template 17:00–16:00**: il controllo di `Mario_PtnBaseSA` ha trovato 27 sessioni su 93 diverse dal chart, tutte per dati mancanti nell'export (chiusure del venerdì alle 15:15, estremi fra 15:15 e 16:00)."
     ]
    },
    {
@@ -1440,7 +1440,7 @@
   },
   {
    "date": "2026-10-18",
-   "text": "**Il template di sessione predefinito di MultiCharts per ES/NQ (`CME: Equity Index Futures [E-mini] (Globex)`) ha ancora la pausa 15:15–15:30 e il venerdì chiuso alle 15:15**, tolte dal CME il 28/06/2021. Trovato su ESCounter (segnale artefatto alle 15:15) dopo averlo visto nell'export @ES di quantlake. **Ogni backtest su indici CME fatto con quel template manca di 15 minuti al giorno dal luglio 2021 e dei 45 minuti finali del venerdì**: da controllare sulle strategie vive, DriftPullback per prima. Template corretto: domenica–venerdì 17:00–16:00 CT, nessuna pausa, su tutte le serie del grafico."
+   "text": "**Il template di sessione predefinito di MultiCharts per ES/NQ (`CME: Equity Index Futures [E-mini] (Globex)`) ha ancora la pausa 15:15–15:30 e il venerdì chiuso alle 15:15**, tolte dal CME il 28/06/2021. Trovato su ESCounter (segnale artefatto alle 15:15) dopo averlo visto nell'export @ES di datalake. **Ogni backtest su indici CME fatto con quel template manca di 15 minuti al giorno dal luglio 2021 e dei 45 minuti finali del venerdì**: da controllare sulle strategie vive, DriftPullback per prima. Template corretto: domenica–venerdì 17:00–16:00 CT, nessuna pausa, su tutte le serie del grafico."
   },
   {
    "date": "2026-10-18",

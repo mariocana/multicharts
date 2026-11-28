@@ -49,7 +49,7 @@ flowchart TB
         MC -.-> B3
     end
 
-    QL[("quantlake<br/>dati per ricerca, misura e motore")]
+    QL[("datalake<br/>dati per ricerca, misura e motore")]
     REG[("registro delle idee<br/>ogni idea, viva o morta")]
     CIM(["cimitero"])
 
@@ -102,7 +102,7 @@ sono altre quattro.
 | 1 | `/ricerca` | nome, orizzonte e mercato dell'idea; cosa è già stato fatto (`lab.py cerca`) | cartella e voce `idea` nel registro, o un rifiuto se è fuori perimetro |
 | 2 | `ricerca-ricercatore` | ipotesi falsificabile, meccanismo, chi perde, fonti con pagina, regola eseguibile, soglia della misura | `hypothesis.md` |
 | 3 | `ricerca-critico` | riapre le fonti, applica il filtro del tipo di fonte, fa il conto frequenza × edge contro i costi | `critique.md`: GO o KILL, con una riga `RISERVA` |
-| 4 | `ricerca-coder` | scrive la regola come strategia Python del motore, senza vedere numeri | `multicharts/motore/strategie/<id>.py` |
+| 4 | `ricerca-coder` | scrive la regola come strategia Python del motore, senza vedere numeri | `backtest_engine/strategie/<id>.py` |
 | 5 | codice | la misura sull'in-sample, contata nel registro | `misura.json`, SOPRA o SOTTO SOGLIA |
 | 6 | `/ricerca` | mette in fila ipotesi, critica e misura | `dossier.md` |
 | 7 | tu | decidi se vale una SPEC | il dossier passa a `/lab` |
@@ -121,7 +121,7 @@ sono altre quattro.
 
 ## Il perimetro
 
-Sta in [`ricerca/perimetro.yaml`](../ricerca/perimetro.yaml) e si cambia con un commit. Lo
+Sta in [`research-engine/perimetro.yaml`](../research-engine/perimetro.yaml) e si cambia con un commit. Lo
 leggono gli agenti e lo fa rispettare il codice.
 
 | cosa | oggi | chi lo fa rispettare |
@@ -143,7 +143,7 @@ leggono gli agenti e lo fa rispettare il codice.
 ### Le destinazioni (aggiunte il 17/11)
 
 Fino al 16/11 il desk aveva una sola coppia di minimi, pensata per la prop. Il perché della
-differenza è in [`prop_vs_live.md`](../multicharts/docs/prop_vs_live.md).
+differenza è in [`prop_vs_live.md`](prop_vs_live.md).
 
 | | `prop` | `live` |
 |---|---|---|
@@ -170,7 +170,7 @@ Sono nati da due errori del giro di Monday Long.
 | controllo | comando | cosa fa |
 |---|---|---|
 | Il muro sulle fonti | `ricerca fonti <id>` | legge `idee/<id>/fonti/` prima che un agente la apra. Rifiuta se trova righe che parlano di una nostra misura; elenca le righe con numeri di performance, da controllare a mano |
-| La meccanica | `python3 -m motore.meccanica <id>` | gira l'in-sample e stampa solo conteggi, giorni e orari. È il controllo che il coder può fare da solo |
+| La meccanica | `python3 -m backtest_engine.meccanica <id>` | gira l'in-sample e stampa solo conteggi, giorni e orari. È il controllo che il coder può fare da solo |
 
 - **L'errore del muro.** Il desk aveva passato al ricercatore la SPEC intera di Monday Long, con
   dentro una misura del 10/11. Sulla SPEC intera il comando trova 15 righe e rifiuta.
@@ -246,7 +246,7 @@ dopo la misura e sul dossier.
   di misura qui non hanno dove stare.
 - **Calibrata su DriftPullback**, in-sample 2020-2024: WR 63,55% (SPEC 63,5%), R:R 0,641
   (0,640), caso 60,92% (61,0%), eccesso +2,62 punti (+2,6), t 3,03 (3,01). È un test
-  (`multicharts/motore/test_misura.py`). VWAP Fade e ON Reversal non sono calibrabili: non
+  (`backtest_engine/test_misura.py`). VWAP Fade e ON Reversal non sono calibrabili: non
   sono nel motore, e ON Reversal era su YM, che nel lake non c'è.
 - **Solo in-sample.** Il comando non ha un'opzione per altri periodi: mai la riserva di
   `pipeline_live.md` né l'out-of-sample 2025-2026.
@@ -270,11 +270,11 @@ L'ultima riga è il lavoro sui dati che questa proposta richiede davvero.
 |---|---|---|
 | Skill del desk di ricerca | `.claude/skills/ricerca/` | nuova |
 | Ricercatore, critico, coder | `.claude/agents/ricerca-*.md` | nuovi |
-| Perimetro | `ricerca/perimetro.yaml`, `ricerca/src/ricerca/perimetro.py` | nuovo |
-| Comandi `idea`, `measure`, `kill` | `ricerca/src/ricerca/cli.py` | nuovi |
-| Voci `idea`, `measure`, `killed` | `ricerca/src/ricerca/registry.py` | nuove |
-| Misura | `multicharts/motore/misura.py` | nuova |
-| `quantlake/` | | resta, ed è il centro. Serve un backup (punto 3 della scaletta) |
+| Perimetro | `research-engine/perimetro.yaml`, `research-engine/src/ricerca/perimetro.py` | nuovo |
+| Comandi `idea`, `measure`, `kill` | `research-engine/src/ricerca/cli.py` | nuovi |
+| Voci `idea`, `measure`, `killed` | `research-engine/src/ricerca/registry.py` | nuove |
+| Misura | `backtest_engine/misura.py` | nuova |
+| `datalake/` | | resta, ed è il centro. Serve un backup (punto 3 della scaletta) |
 | `alpha-quant/`, `/quant-factory`, agenti `factory-*` | | tolti il 12/11/2026: la fabbrica Hyperliquid è chiusa. Restano nella storia di git, fino al commit `7cc21f9` |
 | `hyperliquid-bridge/` | | era `trading-desk/`: tolte strategie, ciclo e shadow, resta il connettore. Fermo finché il bridge MultiCharts → Hyperliquid non c'è; cosa manca è nel suo README |
 
@@ -311,8 +311,8 @@ Dal 12/11/2026 multicharts sta in questo repository, in `multicharts/`.
 ## Il giro di prova (12-13/11/2026)
 
 Quattro idee già note, rifatte da zero con gli agenti alla cieca (senza il cimitero, le cartelle
-delle strategie e le misure). Registro a parte, `ricerca/registro/prova_impianto.jsonl`, per non
-contare nel totale idee già guardate. Cartelle in `ricerca/idee/prova_*`.
+delle strategie e le misure). Registro a parte, `research-engine/registro/prova_impianto.jsonl`, per non
+contare nel totale idee già guardate. Cartelle in `research-engine/idee/prova_*`.
 
 | idea | esito vero | critico | misura | misura contro il noto |
 |---|---|---|---|---|
@@ -374,7 +374,7 @@ tetto mensile e la riga `RISERVA` servono a questo.
 ## La seconda prova, con il critico corretto (16/11/2026)
 
 Tre idee diverse dalle prime quattro, stesse regole: agenti alla cieca, registro di prova,
-cartelle in `ricerca/idee/prova2_*`.
+cartelle in `research-engine/idee/prova2_*`.
 
 | idea | fonte | esito vero | critico | misura | misura contro il noto |
 |---|---|---|---|---|---|

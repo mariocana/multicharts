@@ -161,7 +161,7 @@ si vuole ([prezzi](https://algovps.com/pricing)). Alternativa: QuantVPS Lite+ a 
 
 | data | cosa |
 |---|---|
-| **27/11** | **Decisa: lifetime Standard a $999** (Black Friday, listino $1.499). Il mensile costa $99 e l'annuale $79 al mese ($948 l'anno): la lifetime si ripaga in circa 10 mesi, e serve anche per il live con capitale proprio. Advanced ($1.299) non serve: tre grafici separati, niente Portfolio Trader. Market data e AI Assistant spenti |
+| **27/11** | **Lifetime Standard a $999, comprata il 28/11** (Black Friday, listino $1.499). Il mensile costa $99 e l'annuale $79 al mese ($948 l'anno): la lifetime si ripaga in circa 10 mesi, e serve anche per il live con capitale proprio. Advanced ($1.299) non serve: tre grafici separati, niente Portfolio Trader. Market data e AI Assistant spenti |
 | **29/11** | **fine del mese gratuito**: la lifetime va attivata sul VPS entro questa data. Se scade a eval aperta, **l'automazione si ferma** |
 | **fine della run DPB** | si valutano i risultati e si imposta la nuova squadra: DPB 1 + Gold 1 + Overnight Bias 1 micro (sezione 11). Gold non prima del 16/11 |
 | **21–22/11** | rollover dell'oro: grafico GCZ6 → GCG7 **e** mapping → GCG7 → MGCG7 |
@@ -312,3 +312,16 @@ confrontano i segnali con il backtest dello stesso giorno.
 > conta è l'interruttore: il pulsante **non verde** vuol dire nessun ordine, qualunque sia la
 > scritta. Correzione del 04/11: qui era scritto il contrario.
 
+
+### Payout del funded: si chiede a **$2.000 di profitto** (decisione di Mario, 28/11/2026)
+
+Regole ricontrollate il 28/11 su *LucidFlex Payouts* (support.lucidtrading.com, articolo
+12945796, del 28/07/2026), uguali a `prop_funded.ini`: 5 giorni da almeno $150 nel ciclo, profitto netto
+positivo, richiesta fra $500 e $2.000 e al massimo il 50% del profitto, split 90%, 5 payout e poi
+il conto passa a live, nessuna finestra fissa e nessun buffer.
+
+- **Soglia: $2.000 di profitto** → prima richiesta da $1.000, $900 incassati. Il primo payout
+  arriva a una mediana di **19 giorni** di funded (book 1/1/1, `funded_sim.py`, 12/11): EV per conto $2.815, 74% dei conti bruciati.
+- La soglia a $6.000 (EV $5.460) è **esclusa**: il primo payout arriva dopo 64 giorni, troppo tardi.
+- Da chiedere a Lucid prima del funded: dopo un payout l'MLL va a $50.100 anche se il saldo era
+  sotto $52.100? La pagina dei payout non ne parla; `funded_sim.py` lo assume.

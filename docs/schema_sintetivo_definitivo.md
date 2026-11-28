@@ -37,7 +37,7 @@ Fase 2 = Stage 2 = Backtest IS = in-sample = 2020–2024.
 
 # Che script far partire, fase per fase
 
-Tutto da `/Users/mario/Documents/Repo/my-codes`. Solo libreria standard: niente da installare.
+Tutto da `/Users/pippo/Documents/Repo/trading-lab`. Solo libreria standard: niente da installare.
 
 ## Fase 1 — Scrivi (Stage 0-1)
 
