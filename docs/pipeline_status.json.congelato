@@ -1,0 +1,1 @@
+lo storico vive nel Lab dal 30/11/2026 (backtest-engine/lab, catena storico, lab/storico.py): le strategie di lab.py sono lì in sola lettura, e quelle nuove nascono nel Lab (/lab, backtest-engine/lab/cliente.py). Qui si legge soltanto: lab.py stato e cerca.

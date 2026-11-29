@@ -918,6 +918,11 @@ def cmd_stato(a):
                                     ' '.join('%s=%s' % kv for kv in o['verdetti'].items()) or '-', extra))
 
 
+# dal 30/11/2026 lo storico vive nel Lab (backtest-engine/lab, catena storico): i comandi che scrivono si rifiutano
+CONGELATO = STATUS + '.congelato'
+SCRIVONO = {cmd_nuova, cmd_collega, cmd_giudica, cmd_verbale, cmd_replica, cmd_annota}
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = p.add_subparsers(dest='cmd', required=True)
@@ -946,6 +951,9 @@ def main():
     s.add_argument('spec'); s.add_argument('fase', choices=['s1', 'is', 'oos']); s.add_argument('report')
     s.set_defaults(fn=cmd_replica)
     a = p.parse_args()
+    if a.fn in SCRIVONO and os.path.exists(CONGELATO):
+        with open(CONGELATO, encoding='utf8') as f:
+            fail('pipeline_status.json è congelato: ' + f.read().strip())
     a.fn(a)
 
 
