@@ -1,3 +1,7 @@
+> **Dal 02/12/2026 i conti stanno nel Lab** (`backtest-engine/lab/conti.py`, tab Prop e Live del desk): si
+> aprono, si aggiornano e si chiudono da lì, con i file. Questa cartella è l'archivio di prima, importato con
+> `python -m lab.conti`: non si aggiorna più.
+
 # Conti live
 
 Un conto, una riga di `conti.csv` e una cartella `AAAA-MM-GG_prop_book/`. Il riepilogo:
