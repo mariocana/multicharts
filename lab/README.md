@@ -4,6 +4,6 @@ Questa cartella la scrive il Lab (backtest-engine/lab, bottone ESPORTA della sch
 La fonte è il DB del Lab; una modifica fatta qui non arriva al Lab e la prossima esportazione la sovrascrive.
 
 Per ogni strategia: la SPEC, il codice EasyLanguage e Python (l'ultima versione), la checklist dello Stage 1 e
-`stato.md` (stato, costruzione, verifiche, versioni). I report e i numeri restano nel Lab.
+`stato.md` (passo, costruzione, versioni). I report e i numeri restano nel Lab.
 
-Esportata il 30/11/2026 09:37 UTC.
+Esportata il 05/12/2026 16:52 UTC.

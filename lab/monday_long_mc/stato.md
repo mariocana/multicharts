@@ -1,10 +1,9 @@
 # monday_long_mc: Monday Long
 
-- **stato**: TESTING (passo più avanti: codice)
+- **passo più avanti**: codice
+- **versione**: mc della strategia `monday_long`
 - **mercato**: ES · orizzonte intraday · variante di `monday_long`
 - **costruzione**: s1 — · IS — · OOS —
-- **verifica prop**: da fare
-- **verifica live**: non ancora attiva
 
 ## Versioni
 
