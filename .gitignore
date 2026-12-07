@@ -1,2 +1,5 @@
 .DS_Store
 .pytest_cache/
+
+# i report .xlsx di MultiCharts stanno nel Lab (07/12/2026): elenco in strategies/report_nel_lab.tsv
+strategies/**/*.xlsx
