@@ -1,0 +1,169 @@
+{ =====================================================================
+  IB60LongTetto  -  NQ, rottura del massimo dell'Initial Balance (60 min),
+  solo long, uscita a tempo, TETTO AL RISCHIO  -  PowerLanguage
+  ---------------------------------------------------------------------
+  Lab: ib60_long_nq_tetto, SPEC v1 (bloccata). In MultiCharts:
+  Mario_IB60LongTetto. Variante di ib60_long_nq (Mario_IB60Long): UNICA
+  differenza il tetto al rischio della riga 3 (giorno saltato se l'IB e'
+  piu' largo di MaxIBWidth = 248,50 punti: perdita allo stop pieno con i
+  costi = $500 per micro). Gemello Python: backtest-engine/strategie/
+  ib60_long_nq_tetto.py, stessa logica, stessi nomi dei segnali.
+  Fonte della regola: Xax, live "Blood, Sweat & Scalps" del 18/11/2026.
+
+  REGOLE (SPEC v1, "La regola, riga per riga")
+    1) GIORNO = data di calendario della barra: IB, validita' e "trade
+       fatto" si azzerano alla prima barra con una data nuova.
+    2) INITIAL BALANCE = massimo e minimo delle barre con etichetta
+       IBStart..IBEnd (08:31..09:30 CT = 9:30-10:29:59 ET).
+    3) VALIDITA' decisa alla chiusura della barra 09:30: se quella barra
+       non c'e', il giorno non si tratta; se la data e' nella lista delle
+       mezze sedute (sotto), nemmeno; TETTO: se ibHigh - ibLow > MaxIBWidth
+       (248,50 punti), nemmeno. Confronto ibHigh - ibLow <= MaxIBWidth +
+       TickSize/2: sulla griglia del tick e' "<= 248,50", e il mezzo tick
+       assorbe gli errori di rappresentazione (uguale nel motore).
+    4) INGRESSO: da flat, giorno valido, nessun trade oggi, alla chiusura
+       di ogni barra con IBEnd <= Time < LastEntry:
+       Buy ("IB60.L") next bar at IBhigh + TickSize stop (vivo 09:31..14:00).
+    5) STOP: Sell ("IB60.L.SL") next bar at IBlow stop, emesso insieme al
+       buy stop (attivo gia' nella barra del fill, come OBO-L-SL0) e
+       rimesso a ogni barra in posizione prima della FlatTime. Fisso.
+       Un solo nome per i due casi, come nel codice della misura.
+    6) USCITA A TEMPO: in posizione, alla chiusura della barra con
+       Time >= FlatTime (la 14:55): Sell ("IB60.L.Flat") next bar at
+       market (fill all'apertura del minuto 14:55:00, etichetta 14:56).
+       In quella barra lo stop non si rimette.
+    7) UN TRADE AL GIORNO, anche se chiuso dallo stop nella barra stessa
+       dell'ingresso (lo si vede da TotalTrades).
+    8) MEZZE SEDUTE ESCLUSE: il giorno si tratta solo se nei dati c'e' la
+       barra 14:55 CT. Il codice della misura lo controlla guardando avanti
+       nei dati; EasyLanguage non puo', quindi qui c'e' la LISTA ESPLICITA
+       delle date senza la barra 14:55 (dai dati: giorni con le barre
+       dell'IB ma senza la 14:55, NQ 1 minuto del datalake, dal 2020 al
+       04/12/2026; 60 date, 42 nel 2020-2024).
+
+  !!! LA LISTA VA ALLUNGATA A MANO PER LE DATE FUTURE !!!
+    Copre i dati fino al 04/12/2026 (ultima data esclusa 27/11/2026).
+    Ogni seduta successiva senza la barra 14:55 CT (chiusura a mezzogiorno
+    o 12:15 CT: festivita' USA con Globex aperto, vigilie) va aggiunta in
+    InitHalfDays con NumHalfDays aggiornato, prima di girare un periodo che
+    la contiene. Se manca, qui si tratta un giorno che il motore salta
+    (e SetExitOnClose chiude a fine seduta corta).
+
+  SetExitOnClose resta come rete (SPEC): con la lista completa non scatta
+  mai, perche' alle 14:56 CT si e' gia' flat.
+
+  CHART: @NQ 1 min, sessione Globex 24h (17:00-16:00 CT), Time Zone
+         Exchange/Local = Chicago (CT), barre timbrate alla chiusura.
+         IOG off. Commissione $7,50 per contratto per lato, slippage 0
+         (lo slippage lo aggiunge il Lab). Max bars back basso (1-5):
+         nessun riferimento storico.
+
+  Orari in ora del chart. Su un chart in ora di New York gli stessi input
+  sono un'altra strategia e nessun errore lo segnala.
+  ===================================================================== }
+
+Inputs:
+    IBStart(831),              { prima barra dell'IB: minuto 08:30 CT = 9:30 ET }
+    IBEnd(930),                { ultima barra dell'IB: minuto 09:29 CT; qui si decide il giorno }
+    LastEntry(1400),           { ultima barra di emissione del buy stop: 1359 (vivo fino alla 1400) }
+    FlatTime(1455),            { uscita a mercato dopo la barra 14:55 CT (15:55 ET) }
+    TickSize(0.25),            { 1 tick NQ }
+    MaxIBWidth(248.5),         { tetto: ampiezza IB massima in punti; (248,5 + 0,25) x $2 + $2,50 = $500 per micro }
+    NumContracts(1),
+    ShowLog(0);                { 1 = stampa IB del giorno, giorni esclusi, ingressi (non e' logica) }
+
+Variables:
+    dataPrec(0), ibHigh(0), ibLow(999999), giornoOK(false),
+    nTrade(0), fatto(false), mp(0), halfDay(false), entryOK(false),
+    listaPronta(false), NumHalfDays(0), jj(0), ibLargo(false);
+
+Arrays:
+    HalfDays[100](0);
+
+{ ===== LISTA DELLE MEZZE SEDUTE (data EasyLanguage YYYMMDD, YYY = anno - 1900).
+  Riempita una volta sola. Per allungarla: aggiungi HalfDays[60] = ..., e cosi'
+  via, e aggiorna NumHalfDays (massimo 101 con l'array dichiarato sopra). ===== }
+if listaPronta = false then begin
+    HalfDays[0] = 1200120;  HalfDays[1] = 1200217;  HalfDays[2] = 1200525;  HalfDays[3] = 1200703;
+    HalfDays[4] = 1200907;  HalfDays[5] = 1201126;  HalfDays[6] = 1201127;  HalfDays[7] = 1201224;
+    HalfDays[8] = 1210118;  HalfDays[9] = 1210215;  HalfDays[10] = 1210531;  HalfDays[11] = 1210705;
+    HalfDays[12] = 1210906;  HalfDays[13] = 1211125;  HalfDays[14] = 1211126;  HalfDays[15] = 1220117;
+    HalfDays[16] = 1220221;  HalfDays[17] = 1220530;  HalfDays[18] = 1220620;  HalfDays[19] = 1220704;
+    HalfDays[20] = 1220905;  HalfDays[21] = 1221124;  HalfDays[22] = 1221125;  HalfDays[23] = 1230116;
+    HalfDays[24] = 1230220;  HalfDays[25] = 1230529;  HalfDays[26] = 1230619;  HalfDays[27] = 1230703;
+    HalfDays[28] = 1230704;  HalfDays[29] = 1230904;  HalfDays[30] = 1231123;  HalfDays[31] = 1231124;
+    HalfDays[32] = 1240115;  HalfDays[33] = 1240219;  HalfDays[34] = 1240527;  HalfDays[35] = 1240619;
+    HalfDays[36] = 1240703;  HalfDays[37] = 1240704;  HalfDays[38] = 1240902;  HalfDays[39] = 1241128;
+    HalfDays[40] = 1241129;  HalfDays[41] = 1241224;  HalfDays[42] = 1250120;  HalfDays[43] = 1250217;
+    HalfDays[44] = 1250526;  HalfDays[45] = 1250619;  HalfDays[46] = 1250703;  HalfDays[47] = 1250704;
+    HalfDays[48] = 1250901;  HalfDays[49] = 1251127;  HalfDays[50] = 1251128;  HalfDays[51] = 1251224;
+    HalfDays[52] = 1260119;  HalfDays[53] = 1260216;  HalfDays[54] = 1260525;  HalfDays[55] = 1260619;
+    HalfDays[56] = 1260703;  HalfDays[57] = 1260907;  HalfDays[58] = 1261126;  HalfDays[59] = 1261127;    NumHalfDays = 60;
+    listaPronta = true;
+end;
+
+{ ===== 1) GIORNO NUOVO: alla prima barra con una data nuova ===== }
+if Date <> dataPrec then begin
+    ibHigh   = 0;
+    ibLow    = 999999;
+    giornoOK = false;
+    fatto    = false;
+    dataPrec = Date;
+end;
+
+{ ===== 7) UN TRADE AL GIORNO: un trade chiuso in piu' (anche entrato e
+  uscito nella stessa barra) o una posizione aperta chiudono il giorno ===== }
+if TotalTrades > nTrade then begin
+    nTrade = TotalTrades;
+    fatto  = true;
+end;
+mp = MarketPosition;
+if mp <> 0 then fatto = true;
+
+{ ===== 2-3) INITIAL BALANCE e validita' del giorno alla barra IBEnd ===== }
+if Time >= IBStart and Time <= IBEnd then begin
+    if High > ibHigh then ibHigh = High;
+    if Low < ibLow then ibLow = Low;
+    if Time = IBEnd then begin
+        halfDay = false;
+        for jj = 0 to NumHalfDays - 1 begin
+            if HalfDays[jj] = Date then halfDay = true;
+        end;
+        ibLargo  = ibHigh - ibLow > MaxIBWidth + TickSize / 2;
+        giornoOK = ibHigh > 0 and halfDay = false and ibLargo = false;
+        if ShowLog = 1 then begin
+            if halfDay then
+                Print("IB60 SKIP ", Date:8:0, " mezza seduta (lista)")
+            else if ibLargo then
+                Print("IB60 SKIP ", Date:8:0, " IB largo high=", ibHigh:9:2, " low=", ibLow:9:2,
+                      " ampiezza=", (ibHigh - ibLow):7:2)
+            else
+                Print("IB60 IB   ", Date:8:0, " high=", ibHigh:9:2, " low=", ibLow:9:2,
+                      " ampiezza=", (ibHigh - ibLow):7:2, " buystop=", (ibHigh + TickSize):9:2);
+        end;
+    end;
+end;
+
+if giornoOK then begin
+
+    { ===== 4) INGRESSO da flat ===== }
+    entryOK = mp = 0 and fatto = false and Time >= IBEnd and Time < LastEntry;
+    if entryOK then
+        Buy ("IB60.L") NumContracts contracts next bar at ibHigh + TickSize stop;
+
+    { ===== 5) STOP sul minimo dell'IB: emesso insieme al buy stop (attivo gia'
+      nella barra del fill) e rimesso in posizione prima della FlatTime. Una sola
+      istruzione: in EasyLanguage ogni ordine vuole un nome diverso, e la SPEC
+      ne vuole uno solo (IB60.L.SL, come nel codice della misura) ===== }
+    if entryOK or (mp = 1 and Time < FlatTime) then
+        Sell ("IB60.L.SL") next bar at ibLow stop;
+
+    { ===== 6) USCITA A TEMPO: dalla barra 14:55, a mercato; lo stop non si rimette ===== }
+    if mp = 1 and Time >= FlatTime then begin
+        Sell ("IB60.L.Flat") next bar at market;
+        if ShowLog = 1 then
+            Print("IB60 FLAT ", Date:8:0, " ", Time:5:0, " entry=", EntryPrice:9:2);
+    end;
+end;
+
+SetExitOnClose;
